@@ -8,10 +8,12 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var adjectives = ["Might", "Wise", "Brave", "Strong", "Quick", "Wise", "Brave", "Strong", "Quick"]
-    @State private var nouns = ["Jedi", "Sith", "Padawan", "Jedi Knight", "Sith Lord", "Padawan", "Jedi Knight", "Sith Lord", "Padawan"]
+    @State private var adjectives = ["Might", "Strong", "Quick", "Wise", "Brave"]
+    @State private var nouns = ["Ronaldo", "Messi", "Padawan", "Jedi Knight", "Sith Lord"]
     @State private var currentAdjective: String = "???"
     @State private var currentNoun: String = "???"
+    @State private var currentAdjectiveNum: Int = 0
+    @State private var currentNounNum: Int = 0
     var body: some View {
         VStack {
             Text("Your Superhero Identity:")
@@ -23,8 +25,10 @@ struct ContentView: View {
                 .font(.largeTitle)
                 .fontWeight(.bold)
             Button("Generate Name") {
-                currentAdjective = adjectives.randomElement()!
-                currentNoun = nouns.randomElement()!
+                currentAdjectiveNum = generateNewName(lastNumber: currentAdjectiveNum, upperBound: adjectives.count-1)
+                currentAdjective = adjectives[currentAdjectiveNum]
+                currentNounNum = generateNewName(lastNumber: currentNounNum, upperBound: nouns.count-1)
+                currentNoun = nouns[currentNounNum]
             }
             .buttonStyle(.borderedProminent)
             .foregroundStyle(Color.black)
